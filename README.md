@@ -16,7 +16,7 @@ A Python video upscaler powered by [Real-ESRGAN](https://github.com/xinntao/Real
 
 ---
 
-## Planned File Structure
+## File Structure
 
 ```
 Video-Upscaler/
@@ -39,7 +39,7 @@ Video-Upscaler/
 
 ---
 
-## Planned Usage
+## Usage
 
 ```bash
 # Basic 4x upscale (auto-detects GPU)
@@ -156,6 +156,22 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
 pip install -r requirements.txt
 ```
 
+### Post-install fix
+
+`basicsr` references `torchvision.transforms.functional_tensor`, which was removed in newer versions of torchvision. After installing, patch the import in your venv:
+
+In `.venv/Lib/site-packages/basicsr/data/degradations.py`, replace:
+```python
+from torchvision.transforms.functional_tensor import rgb_to_grayscale
+```
+with:
+```python
+try:
+    from torchvision.transforms.functional_tensor import rgb_to_grayscale
+except ModuleNotFoundError:
+    from torchvision.transforms.functional import rgb_to_grayscale
+```
+
 Model weights (~17–64 MB depending on model) are downloaded automatically on first run.
 
 ---
@@ -172,6 +188,6 @@ Model weights (~17–64 MB depending on model) are downloaded automatically on f
 
 ## Requirements
 
-- Python 3.9+
+- Python 3.10–3.12 (3.13+ not supported due to basicsr compatibility)
 - FFmpeg installed and on `PATH`
 - NVIDIA GPU with CUDA recommended (CPU and Apple Silicon MPS also supported)

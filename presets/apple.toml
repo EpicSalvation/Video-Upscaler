@@ -1,0 +1,4 @@
+[settings]
+device = "mps"
+fp16 = false
+tile_size = 512

@@ -1,0 +1,11 @@
+# Tuned for: RTX 5070 Laptop (8 GB VRAM), Ryzen AI 9 HX 370 (12C/24T), 32 GB RAM
+[settings]
+device = "cuda"
+fp16 = true
+tile_size = 768
+tile_pad = 16
+workers = 8
+codec = "libx264"
+crf = 18
+ffmpeg_preset = "slow"
+pix_fmt = "yuv420p"

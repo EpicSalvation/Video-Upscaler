@@ -1,0 +1,5 @@
+[settings]
+device = "cpu"
+fp16 = false
+tile_size = 128
+workers = 2

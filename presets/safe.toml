@@ -1,0 +1,3 @@
+[settings]
+tile_size = 128
+fp16 = false
